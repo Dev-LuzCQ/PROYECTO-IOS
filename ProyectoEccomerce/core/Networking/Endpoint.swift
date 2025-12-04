@@ -1,3 +1,4 @@
+// Endpoint.swift
 import Foundation
 
 enum HTTPMethod: String { case GET, POST, PUT, PATCH, DELETE }
@@ -10,9 +11,20 @@ struct Endpoint {
     var body: Data? = nil
 
     var url: URL {
-        var comps = URLComponents(url: AppConfig.apiBaseURL, resolvingAgainstBaseURL: false)!
-        comps.path = AppConfig.apiBaseURL.path.appending(path)
-        comps.queryItems = query.isEmpty ? nil : query
-        return comps.url!
+        let base = AppConfig.apiBaseURL
+        precondition(base.host != nil, "API_BASE_URL inválida: \(base.absoluteString)")
+
+        // Une base + path sin duplicar / ni perder host
+        var final = base
+        let cleanPath = path.hasPrefix("/") ? String(path.dropFirst()) : path
+        final.appendPathComponent(cleanPath)
+
+        if !query.isEmpty {
+            var c = URLComponents(url: final, resolvingAgainstBaseURL: false)!
+            c.queryItems = query
+            return c.url!
+        }
+        return final
     }
 }
+

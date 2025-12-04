@@ -8,6 +8,9 @@
 // Configuration settings file format documentation can be found at:
 // https://developer.apple.com/documentation/xcode/adding-a-build-configuration-file-to-your-project
 
-IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+IPHONEOS_DEPLOYMENT_TARGET = 18.1;
 SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG
-API_BASE_URL = http://localhost:8080
+
+SLASH = /
+API_BASE_URL = http:$(SLASH)$(SLASH)localhost:8080
+PRODUCT_DISPLAY_NAME = Mix&Macth

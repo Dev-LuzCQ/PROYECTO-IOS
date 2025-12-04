@@ -6,7 +6,8 @@ protocol APIClient {
 
 struct DefaultAPIClient: APIClient {
     func send<T: Decodable>(_ endpoint: Endpoint,
-                            decoder: JSONDecoder = .apiWithFractionalISO8601) async throws -> T {
+                            decoder: JSONDecoder = .apiFlexible) async throws -> T {
+        
         let req = URLRequest(endpoint: endpoint)
         do {
             let (data, resp) = try await URLSession.shared.data(for: req)
