@@ -1,0 +1,13 @@
+//
+//  Common.xcconfig
+//  ProyectoEccomerce
+//
+//  Created by Luz Clarita Cama Quea on 17/10/25.
+//
+
+// Configuration settings file format documentation can be found at:
+// https://developer.apple.com/documentation/xcode/adding-a-build-configuration-file-to-your-project
+
+IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG
+API_BASE_URL = http://localhost:8080
